@@ -2,30 +2,34 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Política de Privacidad - SuperMart</title>
     <style>
-        body { font-family: sans-serif; line-height: 1.6; max-width: 760px; margin: 0 auto; padding: 24px 18px; color: #2c2c2c; background: #faf8f5; }
+        html { width: 100%; max-width: 100%; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; overflow-x: hidden; overflow-x: clip; }
+        body { width: 100%; max-width: 760px; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; font-family: sans-serif; line-height: 1.6; margin: 0 auto; padding: 24px calc(18px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px)); color: #2c2c2c; background: #faf8f5; }
         h1 { color: #6F4E37; border-bottom: 2px solid #E6D5B8; padding-bottom: 8px; }
         h2 { color: #2C5E8A; margin-top: 24px; font-size: 18px; }
         .caja { background: #ffffff; border: 1px solid #e0d6c8; border-radius: 10px; padding: 14px 18px; margin-top: 16px; }
         footer { margin-top: 36px; font-size: 12px; color: #777; text-align: center; }
         .sello { display: inline-flex; align-items: center; gap: 5px; opacity: 0.65; }
+        @media (orientation: landscape) {
+            body { max-width: 900px; padding-top: 16px; padding-bottom: 16px; }
+        }
     </style>
 </head>
 <body>
     <h1>Política de Privacidad de SuperMart</h1>
-    <p><strong>Última actualización:</strong> Diciembre de 2026</p>
+    <p><strong>Última actualización:</strong> Diciembre de 2026 (v3.6.0)</p>
 
     <div class="caja">
-        <p><strong>SuperMart</strong> es una aplicación de utilidad doméstica diseñada para organizar listas de la compra, controlar el presupuesto familiar y guardar tarjetas de fidelización de supermercados.</p>
+        <p><strong>SuperMart</strong> es una aplicación de utilidad doméstica diseñada para organizar carros de la compra independientes por supermercado, controlar el presupuesto familiar y guardar tarjetas de fidelización.</p>
     </div>
 
     <h2>1. Datos que recopilamos y cómo se almacenan</h2>
     <p>SuperMart funciona bajo un principio de privacidad por defecto:</p>
     <ul>
-        <li><strong>Almacenamiento local:</strong> Tus listas de compra, precios, historial y fotos de tarjetas de fidelización se guardan directamente en la memoria interna de tu dispositivo (mediante IndexedDB).</li>
-        <li><strong>Sincronización opcional entre dispositivos:</strong> La aplicación genera un identificador técnico aleatorio (<code>usr_...</code>) sin solicitar nombre, correo electrónico ni número de teléfono. Si decides vincular dos dispositivos mediante ese código, tus listas y productos se sincronizan a través de Google Firebase Firestore. Las fotos de tarjetas de fidelización nunca se envían a la nube y permanecen exclusivamente en tu dispositivo.</li>
+        <li><strong>Almacenamiento local:</strong> Tus carros de compra por establecimiento, productos frecuentes, precios, historial y fotos de tarjetas de fidelización se guardan directamente en la memoria interna de tu dispositivo (mediante IndexedDB).</li>
+        <li><strong>Sincronización opcional entre dispositivos:</strong> La aplicación genera un identificador técnico aleatorio (<code>usr_...</code>) sin solicitar nombre, correo electrónico ni número de teléfono. Si decides vincular dos dispositivos mediante ese código, tus carros, productos frecuentes, ubicaciones de supermercados e historial se sincronizan a través de Google Firebase Firestore. Las fotos de tarjetas de fidelización nunca se envían a la nube y permanecen exclusivamente en tu dispositivo.</li>
     </ul>
 
     <h2>2. Uso de la cámara y galería de imágenes</h2>
@@ -36,13 +40,13 @@
     </ul>
 
     <h2>3. Uso de la ubicación (Geolocalización)</h2>
-    <p>SuperMart solicita acceso a la ubicación aproximada o precisa <strong>únicamente mientras la aplicación está en uso (en primer plano)</strong> con la finalidad de identificar el supermercado en el que te encuentras al finalizar tu compra y completar automáticamente el nombre del establecimiento en tu registro. Estos datos de ubicación se procesan en el momento en el dispositivo, no se almacenan en servidores externos ni se comparten con terceros.</p>
+    <p>SuperMart solicita acceso a la ubicación aproximada o precisa <strong>únicamente mientras la aplicación está en uso (en primer plano)</strong> con la finalidad de identificar el supermercado en el que te encuentras al finalizar tu compra y recordar las coordenadas de tus establecimientos habituales. Estas coordenadas asociadas al nombre del supermercado se guardan en tu perfil anónimo (<code>usr_...</code>) para funcionar en tus dispositivos vinculados y nunca se comparten con terceros ni se utilizan para rastreo en segundo plano.</p>
 
     <h2>4. Publicidad y cesión a terceros</h2>
     <p>SuperMart <strong>no contiene publicidad</strong>, no vende datos personales ni comparte información de uso con redes publicitarias o terceros.</p>
 
     <h2>5. Control y eliminación de datos por el usuario</h2>
-    <p>Puedes borrar tu historial de compras, tus tarjetas guardadas o desvincular tu dispositivo en cualquier momento desde el menú <strong>Configuración (⚙️)</strong> de la aplicación, o eliminando los datos de la aplicación desde los ajustes de Android.</p>
+    <p>Puedes borrar tu historial de compras, tus supermercados, tus tarjetas guardadas o desvincular tu dispositivo en cualquier momento desde el menú <strong>Configuración (⚙️)</strong> de la aplicación, o eliminando los datos de la aplicación desde los ajustes de Android.</p>
 
     <h2>6. Contacto</h2>
     <p>Si tienes cualquier consulta sobre esta Política de Privacidad, puedes contactar con el desarrollador a través de la ficha oficial de la aplicación en Google Play.</p>
