@@ -1,7 +1,7 @@
-// SuperMart_v 3.2.6 - Service Worker
+// SuperMart_v 3.6.0 - Service Worker
 // Autor: medbasha
 
-const CACHE_NAME = 'supermart-v3-2-6';
+const CACHE_NAME = 'supermart-v3-6-0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -15,7 +15,15 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return Promise.allSettled(
-        ASSETS_TO_CACHE.map((url) => cache.add(url))
+        ASSETS_TO_CACHE.map((url) =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then((response) => {
+              if (response && response.ok) {
+                return cache.put(url, response);
+              }
+            })
+            .catch(() => {})
+        )
       );
     })
   );
@@ -41,6 +49,17 @@ self.addEventListener('activate', (event) => {
 // Estrategia Network-First con respaldo en caché para funcionamiento offline seguro
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (
+    url.hostname.includes('googleapis.com') ||
+    url.hostname.includes('firebaseio.com') ||
+    url.hostname.includes('gstatic.com') ||
+    url.hostname.includes('jsdelivr.net') ||
+    url.hostname.includes('cdnjs.cloudflare.com')
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)
@@ -68,4 +87,10 @@ self.addEventListener('fetch', (event) => {
         });
       })
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
