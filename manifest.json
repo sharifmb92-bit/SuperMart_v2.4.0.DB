@@ -3,7 +3,7 @@
   "name": "SuperMart",
   "short_name": "SuperMart",
   "description": "Control de gasto familiar, lista inteligente por pasillos, tarjetas de fidelización, escáner de tickets y carros independientes por supermercado.",
-  "version": "3.6.0",
+  "version": "3.6.7",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
