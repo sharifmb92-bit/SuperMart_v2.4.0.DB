@@ -1,7 +1,7 @@
-// SuperMart_v 3.6.0 - Service Worker
+// SuperMart_v 3.6.7 - Service Worker
 // Autor: medbasha
 
-const CACHE_NAME = 'supermart-v3-6-0';
+const CACHE_NAME = 'supermart-v3-6-7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
